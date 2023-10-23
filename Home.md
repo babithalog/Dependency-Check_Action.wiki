@@ -7,37 +7,6 @@ This action is based upon the OWASP Dependency-Check [tool](https://owasp.org/ww
 [How does it work?](https://github.com/babithalog/Dependency-Check_Action#how-does-it-work)
 The action receives three parameters: Project name, scanpath and report format, but more parameters can be added as optional.
 
-Example:
-
-
-on: [push]
-
-jobs:
-  depchecktest:
-    runs-on: ubuntu-latest
-    name: depecheck_test
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v2
-      - name: Build project with Maven
-        run: mvn clean install
-      - name: Depcheck
-        uses: dependency-check/Dependency-Check_Action@main
-        id: Depcheck
-        with:
-          project: 'test'
-          path: '.'
-          format: 'HTML'    
-          args: >
-            --failOnCVSS 7
-            --enableRetired
-      - name: Upload Test results
-        uses: actions/upload-artifact@master
-        with:
-           name: Depcheck report
-           path: ${{github.workspace}}/reports
-args allows to pass established flags and parameters to the binary. Check the [arguments page](https://jeremylong.github.io/DependencyCheck/dependency-check-cli/arguments.html) for valid options
-
 [Error: JAVA_HOME is not defined correctly](https://github.com/babithalog/Dependency-Check_Action#error-java_home-is-not-defined-correctly)
 When used in conjunction with the GitHub Action [setup-java](https://github.com/actions/setup-java) you will see the error Error: JAVA_HOME is not defined correctly
 
